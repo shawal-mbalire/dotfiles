@@ -36,8 +36,8 @@ Follow these conventions strictly unless the user explicitly asks to change them
 5. **Picker, sessions, theme & UX**
    - **Picker**: Keep **Telescope** (`lazyvim.plugins.extras.editor.telescope` + `vim.g.lazyvim_picker = "telescope"` in `lua/config/options.lua`).
    - **Sessions**: Use LazyVim's default **`folke/persistence.nvim`** (integrates with Snacks Dashboard).
-   - **Theme**: `catppuccin` with `transparent_background = true` and transparent floats.
-   - **Options**: `vim.opt.mouse = ""`, `vim.opt.title = true`.
+   - **Theme**: `catppuccin-nvim` (explicit name so Neovim 0.12's built-in `catppuccin.vim` does not shadow the plugin) with `lazy = false`, `transparent_background = true`, transparent floats/`Pmenu`, and FloaX-matching rounded `pink` (`#f5c2e7`) borders (`vim.opt.winborder = "rounded"`, `lazy.nvim` `ui.border = "rounded"`, `noice.nvim` `presets.lsp_doc_border = true`).
+   - **Options**: `vim.opt.mouse = ""`, `vim.opt.title = true`, `vim.opt.winborder = "rounded"`.
    - **Lazy loading**: Lazy-load custom plugins via `cmd`/`keys`/`ft`/`event` where possible. Keep `rocks = { enabled = false }` in `lazy.setup()`.
 6. **CWD-as-root policy**
    - `vim.g.root_spec = { "cwd" }` in `lua/config/options.lua`.
@@ -56,14 +56,14 @@ dot-config/nvim/
 ├── lazyvim.json                 # LazyVim metadata (extras intentionally empty)
 └── lua/
     ├── config/
-    │   ├── lazy.lua             # Plugin manager, priority-ordered extras, dev path (~/GitHub), rocks=false
-    │   ├── options.lua          # mouse="", title=true, bash shell pin, root_spec={"cwd"}, picker="telescope"
+    │   ├── lazy.lua             # Plugin manager, priority-ordered extras, dev path (~/GitHub), rocks=false, ui.border="rounded"
+    │   ├── options.lua          # mouse="", title=true, winborder="rounded", bash shell pin, root_spec={"cwd"}, picker="telescope"
     │   ├── keymaps.lua          # Global non-plugin keymaps
     │   └── autocmds.lua         # Global non-language autocmds only (always use named augroups)
     ├── util/
     │   └── lsp.lua              # cwd_root(), cwd_root_if(markers), and standardized lang(cfg) builder
     └── plugins/
-        ├── colorscheme.lua      # Transparent Catppuccin + LazyVim colorscheme
+        ├── colorscheme.lua      # Transparent Catppuccin (catppuccin-nvim), FloaX-matching pink float borders, noice lsp_doc_border
         ├── lsp.lua              # Centralized cwd_root enforcement for all LSP servers
         ├── tersh.lua            # shawal-mbalire/tersh (dev=true, lazy=false, <leader>Tp/s/x)
         ├── tmux.lua             # vim-tmux-navigator (lazy-loaded on cmd/keys: <C-h/j/k/l/\>)
