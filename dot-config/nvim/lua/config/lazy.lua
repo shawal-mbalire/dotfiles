@@ -71,7 +71,8 @@ require("lazy").setup({
     lazy = false,
     version = false, -- always use the latest git commit
   },
-  install = { colorscheme = { "catppuccin", "habamax" } },
+  install = { colorscheme = { "catppuccin-nvim", "habamax" } },
+  ui = { border = "rounded" },
   -- Plugins marked `dev = true` load from ~/GitHub/<name> when that checkout
   -- exists, and are installed from git as usual when it doesn't.
   dev = { path = "~/GitHub", fallback = true },

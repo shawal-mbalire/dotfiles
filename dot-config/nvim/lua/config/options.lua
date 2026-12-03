@@ -3,6 +3,7 @@
 
 vim.opt.mouse = ""
 vim.opt.title = true
+vim.opt.winborder = "rounded"
 
 -- Pin shell to bash so plugins executing POSIX commands work when the login shell is Nushell
 local bash = vim.fn.exepath("bash")
